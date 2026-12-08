@@ -1,25 +1,24 @@
-# CS-210-Project2
-Description 
+# Compound Interest Calculator (C++)
 
-You are asked to collaborate with Airgead Banking, one of Chada Tech’s clients. Airgead Banking is well known in the community. They often sponsor schools and have recently decided to partner with the local high school to develop a program that will teach students the concepts of fiscal responsibility (such as living within their means and spending less than they make) via an interactive system. The initial focus for this project will be on investing and the power of compound interest. You will develop an application that allows users to see how their investments will grow over time.
+A console application that shows how an investment grows over time with compound interest — built for a fictional client (Airgead Banking) teaching high-school students about saving and investing.
 
-What was done well
+![C++](https://img.shields.io/badge/C%2B%2B-17-blue) ![Visual Studio](https://img.shields.io/badge/IDE-Visual%20Studio-purple)
 
-I structured the code with clear separation of concerns. The Banking class is well-organized, encapsulating all the necessary properties and methods for managing investment calculations.
+## Features
+- Takes initial investment, monthly deposit, annual interest rate and number of years
+- Prints year-by-year balances and interest earned, **with and without** monthly deposits
+- Input validation for invalid or negative values
 
-Areas for Code Enhancement
+## Design
+- `Banking` class (`Airgead.h` / `Airgead.cpp`) encapsulates all investment data and calculation logic
+- `Main.cpp` handles user interaction only — clean separation of logic and I/O
+- Calculation broken into small, individually tested functions
 
-One area where my code could be enhanced is the input validation process. While there is some basic validation, I could improve it by adding more comprehensive checks to ensure the inputs are within valid ranges.
-this would the error handling.
+## Build & run
+Open `Airgead Banking App.sln` in Visual Studio and run, or with g++:
+```bash
+g++ -std=c++17 Main.cpp Airgead.cpp -o airgead && ./airgead
+```
 
-Most Challenging Pieces of Code
-
-The most challenging part of the project was implementing the compound interest calculations, to ensure accuracy when accounting for different inputs like varying monthly deposits. I did this by breaking down the problem into smaller, more manageable functions, and testing each one . By using debugging tools and financial formulas, I was able to make sure my calculations were correct.
-
-Transferable Skills
-
-This project helped me further develop skills such as Object-Oriented Programming (OOP), Financial Calculations, and Input Validation and Error Handling.
-
-How I Made the Program Maintainable, Readable, and Adaptable
-
-To ensure my code is maintainable, I focused on clear organization and consistent naming conventions. My code is well-commented, making it easy for others to understand the logic.
+## What I learned
+The hardest part was getting the monthly-compounding math exactly right with varying deposits. I solved it by breaking the formula into smaller functions and checking each against hand-calculated results. Next step: stronger range validation and unit tests.
